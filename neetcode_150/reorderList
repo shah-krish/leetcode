@@ -1,0 +1,30 @@
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+def reorderList(self, head: ListNode | None) -> None:
+        """
+        Do not return anything, modify head in-place instead.
+        """
+        stack = []
+        length = 0
+        curr = head
+        while(curr is not None):
+            curr = curr.next
+            length = length + 1
+        mid = (length+1)//2
+        curr = head
+        while (curr is not None):
+            if mid <= 0:
+                stack.append(curr)
+            curr = curr.next
+            mid -= 1
+        curr = head
+        while len(stack) > 0:
+            temp = curr.next
+            curr.next = stack[-1]
+            stack[-1].next = temp
+            curr = temp
+            stack.pop()
+        curr.next = None
+        
